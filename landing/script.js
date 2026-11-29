@@ -430,12 +430,12 @@ document.addEventListener('DOMContentLoaded', () => {
             const safeName = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
             if (!safeName.test(assetName || '') || !safeName.test(lang)) return;
             const basePath = type === 'video' || el.closest('video') ? 'assets/videos/' : 'assets/screenshots/';
-            const localizedSrc = `${basePath}${lang}/${assetName}`;
+            const localizedSrc = `${basePath}${encodeURIComponent(lang)}/${encodeURIComponent(assetName)}`;
 
             if (type === 'img') {
                 el.src = localizedSrc;
             } else if (type === 'video') {
-                if (safeName.test(posterName || '')) el.poster = `assets/screenshots/${lang}/${posterName}`;
+                if (safeName.test(posterName || '')) el.poster = `assets/screenshots/${encodeURIComponent(lang)}/${encodeURIComponent(posterName)}`;
                 const source = el.querySelector('source');
                 if (source) {
                     source.src = localizedSrc;
