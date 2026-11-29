@@ -424,14 +424,18 @@ document.addEventListener('DOMContentLoaded', () => {
         // Update localized assets (Images and Videos)
         document.querySelectorAll('[data-i18n-asset]').forEach(el => {
             const assetName = el.getAttribute('data-i18n-asset');
+            const posterName = el.getAttribute('data-i18n-poster');
             const type = el.tagName.toLowerCase();
+            // Plain file names only: a value with a separator, a scheme or ".." never becomes a URL.
+            const safeName = /^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$/;
+            if (!safeName.test(assetName || '') || !safeName.test(lang)) return;
             const basePath = type === 'video' || el.closest('video') ? 'assets/videos/' : 'assets/screenshots/';
             const localizedSrc = `${basePath}${lang}/${assetName}`;
 
             if (type === 'img') {
                 el.src = localizedSrc;
             } else if (type === 'video') {
-                el.poster = `assets/screenshots/${lang}/${el.getAttribute('data-i18n-poster')}`;
+                if (safeName.test(posterName || '')) el.poster = `assets/screenshots/${lang}/${posterName}`;
                 const source = el.querySelector('source');
                 if (source) {
                     source.src = localizedSrc;
