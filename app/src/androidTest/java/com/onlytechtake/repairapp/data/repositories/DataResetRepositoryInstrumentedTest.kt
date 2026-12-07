@@ -6,11 +6,13 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.onlytechtake.repairapp.R
 import com.onlytechtake.repairapp.core.media.MediaStorageProvider
+import com.onlytechtake.repairapp.data.backup.DataResetRepository
 import com.onlytechtake.repairapp.data.local.db.RepairAppDatabase
 import com.onlytechtake.repairapp.data.local.entities.CustomerEntity
 import com.onlytechtake.repairapp.data.local.entities.OrderCategoryEntity
 import com.onlytechtake.repairapp.data.local.entities.RepairOrderEntity
 import com.onlytechtake.repairapp.data.local.entities.UserEntity
+import com.onlytechtake.repairapp.data.orders.OrderFileCleanupService
 import com.onlytechtake.repairapp.data.preferences.AuthPreferences
 import com.onlytechtake.repairapp.data.session.InMemorySessionStore
 import com.onlytechtake.repairapp.domain.auth.AuthenticatedUser
@@ -84,7 +86,7 @@ class DataResetRepositoryInstrumentedTest {
             orderFile.parentFile?.mkdirs()
             orderFile.writeText("test")
 
-            val result = repository.resetAll(actor, "RESET")
+            val result = repository.resetAll(actor, totalResetConfirmation())
             assertTrue(
                 "Reset should be successful: ${result.exceptionOrNull()?.message}",
                 result.isSuccess,
@@ -104,7 +106,7 @@ class DataResetRepositoryInstrumentedTest {
             val result = repository.resetAll(actor, "WRONG")
             assertTrue(result.isFailure)
             assertEquals(
-                context.getString(R.string.error_type_reset_to_confirm, "RESET"),
+                context.getString(R.string.error_type_reset_to_confirm, totalResetConfirmation()),
                 result.exceptionOrNull()?.message,
             )
         }
@@ -123,7 +125,7 @@ class DataResetRepositoryInstrumentedTest {
             otherFile.parentFile?.mkdirs()
             otherFile.writeText("keep")
 
-            val confirmation = "CANCELLA TUTTO"
+            val confirmation = context.getString(R.string.admin_delete_all_orders_confirmation_value)
             val result = repository.resetOrders(actor, confirmation)
             assertTrue(
                 "Reset orders failed: ${result.exceptionOrNull()?.message}",
@@ -159,10 +161,12 @@ class DataResetRepositoryInstrumentedTest {
                     role = UserRole.OPERATOR,
                     permissions = setOf(UserPermission.CREATE_ORDERS),
                 )
-            val result = repository.resetAll(actor, "RESET")
+            val result = repository.resetAll(actor, totalResetConfirmation())
             assertTrue(result.isFailure)
             assertTrue(result.exceptionOrNull() is SecurityException)
         }
+
+    private fun totalResetConfirmation() = context.getString(R.string.admin_total_reset_confirmation_value)
 
     private fun mockAdmin() =
         AuthenticatedUser(
