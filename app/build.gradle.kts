@@ -35,7 +35,9 @@ plugins {
 
 android {
     namespace = "com.onlytechtake.repairapp"
-    compileSdk = 37
+    compileSdk {
+        version = release(37) { minorApiLevel = 1 }
+    }
 
     defaultConfig {
         applicationId = "com.onlytechtake.repairapp"
