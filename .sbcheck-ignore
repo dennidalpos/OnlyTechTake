@@ -6,3 +6,8 @@ a319625bda190e84 Product support and demo addresses in app resources and landing
 cb8e5ae299cc5d99 Product support and demo addresses in app resources and landing pages
 d0b95971a63896a3 Product support and demo addresses in app resources and landing pages
 fc94dd673ed8b0ed Product support and demo addresses in app resources and landing pages
+1640570683b90b67 Demo seed password used only by instrumented tests
+dff441a65c17380e Demo flavor seed password, documented for demo builds
+e3c66841c12e5c49 SharedPreferences key name, not a value
+8cde70ce0913ec68 Function parameter declaration, no value
+cbe071b96f37205e Showcase flavor seed password, documented for showcase builds
