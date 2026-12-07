@@ -7,11 +7,15 @@ import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.onlytechtake.repairapp.BuildConfig
+import com.onlytechtake.repairapp.R
 import com.onlytechtake.repairapp.core.error.DiagnosticLogger
 import com.onlytechtake.repairapp.core.media.MediaStorageProvider
 import com.onlytechtake.repairapp.core.security.DatabaseKeyManager
 import com.onlytechtake.repairapp.core.security.PasswordHasher
 import com.onlytechtake.repairapp.core.templates.TemplateAnchor
+import com.onlytechtake.repairapp.data.auth.DefaultAuthRepository
+import com.onlytechtake.repairapp.data.backup.BackupRepository
+import com.onlytechtake.repairapp.data.backup.DataResetRepository
 import com.onlytechtake.repairapp.data.local.db.RepairAppDatabase
 import com.onlytechtake.repairapp.data.local.entities.AppSettingEntity
 import com.onlytechtake.repairapp.data.local.entities.CustomerEntity
@@ -37,11 +41,8 @@ import com.onlytechtake.repairapp.domain.models.MessageChannel
 import com.onlytechtake.repairapp.domain.models.OrderPriority
 import com.onlytechtake.repairapp.domain.models.OrderStatus
 import com.onlytechtake.repairapp.domain.models.UserRole
-import com.onlytechtake.repairapp.domain.repositories.OrderDocumentRepository
-import com.onlytechtake.repairapp.domain.repositories.OrderMediaRepository
 import com.onlytechtake.repairapp.domain.repositories.OrderRepository
-import com.onlytechtake.repairapp.domain.repositories.SignatureRepository
-import com.onlytechtake.repairapp.domain.repositories.UserRepository
+import com.onlytechtake.repairapp.domain.repositories.TemplateRepository
 import com.onlytechtake.repairapp.domain.usecases.CreateIntakeOrderUseCase
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -151,7 +152,7 @@ class RepositoryPathsInstrumentedTest {
             val actor = authRepository.currentUser.value
             assertNotNull(actor)
 
-            CatalogRepository(context, database.orderCategoryDao())
+            DefaultCatalogRepository(context, database.orderCategoryDao())
                 .saveCategory(
                     actor = actor!!,
                     input =
@@ -298,8 +299,8 @@ class RepositoryPathsInstrumentedTest {
                         notRepairableOrder.id,
                         TemplateAnchor.WHATSAPP_NOT_REPAIRABLE,
                     ).getOrThrow()
-            assertTrue(message.body.contains("non riparabile"))
-            assertFalse(message.body.contains("Motivo: ."))
+            assertEquals(context.getString(R.string.template_wa_not_repairable_title), message.templateName)
+            assertFalse(message.body.contains("{{"))
             workflow
                 .changeStatus(
                     actor,
@@ -368,14 +369,14 @@ class RepositoryPathsInstrumentedTest {
                     ).getOrThrow()
 
             assertEquals(
-                "Esito: Riparabile",
+                "Esito: ${context.getString(R.string.order_diagnosis_repairable)}",
                 templates
                     .prepareMessage(actor, repairable.id, "diagnosis_outcome_test")
                     .getOrThrow()
                     .body,
             )
             assertEquals(
-                "Esito: Non riparabile",
+                "Esito: ${context.getString(R.string.order_diagnosis_not_repairable)}",
                 templates
                     .prepareMessage(actor, notRepairable.id, "diagnosis_outcome_test")
                     .getOrThrow()
@@ -407,7 +408,12 @@ class RepositoryPathsInstrumentedTest {
                                 categoryId = CATEGORY_ID,
                             ),
                     ).getOrThrow()
-            val repository = CustomerRepository(context, database.customerDao()) { NOW + 1L }
+            val repository =
+                DefaultCustomerRepository(
+                    context,
+                    database.customerDao(),
+                    database.repairOrderDao(),
+                ) { NOW + 1L }
 
             val updated =
                 repository
@@ -751,7 +757,7 @@ class RepositoryPathsInstrumentedTest {
                     mediaStorageProvider = mediaProvider,
                 )
 
-            repository.resetAll(actor, "RESET").getOrThrow()
+            repository.resetAll(actor, resetConfirmation()).getOrThrow()
 
             assertEquals(null, database.userDao().findById(actor.id))
             assertFalse(orderFile.exists())
@@ -854,7 +860,7 @@ class RepositoryPathsInstrumentedTest {
                         mediaStorageProvider = mediaProvider,
                     )
 
-                repository.resetAll(actor, "RESET").getOrThrow()
+                repository.resetAll(actor, resetConfirmation()).getOrThrow()
 
                 assertEquals(null, fileBackedDatabase.userDao().findById(actor.id))
                 assertEquals(null, fileBackedDatabase.repairOrderDao().findById("order-1"))
@@ -879,9 +885,10 @@ class RepositoryPathsInstrumentedTest {
                 CreateIntakeOrderUseCase(
                     context = context,
                     customerRepository =
-                        CustomerRepository(
+                        DefaultCustomerRepository(
                             context,
                             database.customerDao(),
+                            database.repairOrderDao(),
                         ) { NOW },
                     orderRepository = orderWorkflowRepository(),
                     orderMediaRepository = mediaRepository,
@@ -933,7 +940,7 @@ class RepositoryPathsInstrumentedTest {
         runBlocking {
             val actor = seedAdmin()
             val dao = database.orderCategoryDao()
-            val repository = CatalogRepository(context, dao)
+            val repository = DefaultCatalogRepository(context, dao)
 
             dao.upsert(OrderCategoryEntity("root", null, 0, "Root", null, active = true))
             dao.upsert(OrderCategoryEntity("child", "root", 1, "Child", null, active = true))
@@ -953,7 +960,10 @@ class RepositoryPathsInstrumentedTest {
 
             val deleteResult = repository.deleteCategory(actor, "root")
             assertTrue(deleteResult.isFailure)
-            assertTrue(deleteResult.exceptionOrNull()?.message?.contains("usata") == true)
+            assertEquals(
+                context.getString(R.string.catalog_error_used_by_order),
+                deleteResult.exceptionOrNull()?.message,
+            )
 
             // Delete succeeds if NOT used
             database.repairOrderDao().deleteByIds(
@@ -1013,7 +1023,7 @@ class RepositoryPathsInstrumentedTest {
     }
 
     private fun templateRepository(): TemplateRepository =
-        TemplateRepository(
+        DefaultTemplateRepository(
             context = context,
             templateDao = database.messageTemplateDao(),
             orderDao = database.repairOrderDao(),
@@ -1024,7 +1034,8 @@ class RepositoryPathsInstrumentedTest {
             timelineEventDao = database.timelineEventDao(),
             auditLogDao = database.auditLogDao(),
             ownerPreferences = ownerPreferences,
-        ) { NOW }
+            clockMillis = { NOW },
+        )
 
     private fun signatureRepository(): DefaultSignatureRepository {
         val mediaProvider = MediaStorageProvider(context)
@@ -1109,7 +1120,7 @@ class RepositoryPathsInstrumentedTest {
     }
 
     private suspend fun createDiagnosisOrder(
-        repository: OrderWorkflowRepository,
+        repository: OrderRepository,
         actor: AuthenticatedUser,
         title: String,
     ): RepairOrderEntity {
@@ -1127,6 +1138,8 @@ class RepositoryPathsInstrumentedTest {
         repository.changeStatus(actor, order.id, OrderStatus.DIAGNOSIS).getOrThrow()
         return database.repairOrderDao().findById(order.id)!!
     }
+
+    private fun resetConfirmation(): String = context.getString(R.string.admin_total_reset_confirmation_value)
 
     private fun clearAppFiles() {
         listOf("app_media", "orders", "order_media", "intake_media", "signatures").forEach { name ->
