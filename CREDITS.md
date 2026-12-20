@@ -33,7 +33,7 @@ Components with a copyleft or weak-copyleft license that need an owner decision 
 | `androidx.camera:camera-video` | 1.6.1 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.camera/camera-video/1.6.1 |
 | `androidx.camera:camera-view` | 1.6.1 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.camera/camera-view/1.6.1 |
 | `androidx.compose:compose-bom` | 2026.06.01 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.compose/compose-bom/2026.06.01 |
-| `androidx.core:core-ktx` | 1.19.0 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.core/core-ktx/1.19.0 |
+| `androidx.core:core-ktx` | 1.20.0 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.core/core-ktx/1.20.0 |
 | `androidx.datastore:datastore-preferences` | 1.2.1 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.datastore/datastore-preferences/1.2.1 |
 | `androidx.documentfile:documentfile` | 1.1.0 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.documentfile/documentfile/1.1.0 |
 | `androidx.exifinterface:exifinterface` | 1.4.2 | The Apache Software License, Version 2.0 | direct | https://central.sonatype.com/artifact/androidx.exifinterface/exifinterface/1.4.2 |
@@ -57,8 +57,8 @@ Components with a copyleft or weak-copyleft license that need an owner decision 
 | `com.google.dagger:hilt-android-testing` | 2.60.1 | Apache 2.0 | direct | https://central.sonatype.com/artifact/com.google.dagger/hilt-android-testing/2.60.1 |
 | `io.mockk:mockk` | 1.14.11 | Apache License, Version 2.0 | direct | https://central.sonatype.com/artifact/io.mockk/mockk/1.14.11 |
 | `junit:junit` | 4.13.2 | Eclipse Public License 1.0 | direct | https://central.sonatype.com/artifact/junit/junit/4.13.2 |
-| `net.lingala.zip4j:zip4j` | 2.11.6 | Apache License, Version 2.0 | direct | https://central.sonatype.com/artifact/net.lingala.zip4j/zip4j/2.11.6 |
-| `net.zetetic:sqlcipher-android` | 4.17.0 | url: https://www.zetetic.net/sqlcipher/license/ | direct | https://central.sonatype.com/artifact/net.zetetic/sqlcipher-android/4.17.0 |
+| `net.lingala.zip4j:zip4j` | 2.12.0 | Apache License, Version 2.0 | direct | https://central.sonatype.com/artifact/net.lingala.zip4j/zip4j/2.12.0 |
+| `net.zetetic:sqlcipher-android` | 4.22.0 | url: https://www.zetetic.net/sqlcipher/license/ | direct | https://central.sonatype.com/artifact/net.zetetic/sqlcipher-android/4.22.0 |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-android` | 1.11.0 | Apache-2.0 | direct | https://central.sonatype.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-android/1.11.0 |
 | `org.jetbrains.kotlinx:kotlinx-coroutines-test` | 1.11.0 | Apache-2.0 | direct | https://central.sonatype.com/artifact/org.jetbrains.kotlinx/kotlinx-coroutines-test/1.11.0 |
 | `org.jetbrains.kotlinx:kotlinx-serialization-json` | 1.11.0 | Apache-2.0 | direct | https://central.sonatype.com/artifact/org.jetbrains.kotlinx/kotlinx-serialization-json/1.11.0 |

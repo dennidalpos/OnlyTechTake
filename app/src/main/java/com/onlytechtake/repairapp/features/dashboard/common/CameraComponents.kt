@@ -83,6 +83,7 @@ fun CameraCapturePreview(
     var captureMode by remember { mutableStateOf(initialMode) }
     var recording: Recording? by remember { mutableStateOf(null) }
     var isRecording by remember { mutableStateOf(value = false) }
+    var isCameraReady by remember { mutableStateOf(value = false) }
 
     val imageCapture =
         remember {
@@ -180,6 +181,7 @@ fun CameraCapturePreview(
                             videoCapture,
                         )
                     }
+                    isCameraReady = true
                 }.onFailure {
                     onError(it.message ?: cameraUnavailableMsg)
                 }
@@ -188,6 +190,7 @@ fun CameraCapturePreview(
         )
 
         onDispose {
+            isCameraReady = false
             runCatching {
                 if (cameraProviderFuture.isDone) {
                     cameraProviderFuture.get().unbindAll()
@@ -241,6 +244,8 @@ fun CameraCapturePreview(
                     leadingIcon = Icons.Default.PhotoCamera,
                     size = AppButtonSize.Default,
                     variant = AppButtonVariant.Danger,
+                    // A shot taken before the camera is bound fails and the photo is lost.
+                    enabled = isCameraReady,
                     onClick = {
                         imageCapture.targetRotation = cameraTargetRotation(context, previewView)
                         createPhotoFile(orderId, orderNumber).fold(

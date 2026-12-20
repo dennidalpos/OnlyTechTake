@@ -250,7 +250,7 @@ fun OrderDetailWorkspace(
 
                 item(key = "timeline") {
                     val timelineCount = selected.timeline.size
-                    StandardCard(onClick = viewModel::toggleTimelineExpanded, highlight = state.timelineExpanded) {
+                    StandardCard(modifier = Modifier.testTag(RepairAppTestTags.OrderTimelineSection), onClick = viewModel::toggleTimelineExpanded, highlight = state.timelineExpanded) {
                         Column(modifier = Modifier.padding(RepairAppSpacing.compactGap)) {
                             ExpandableHeader(title = stringResource(R.string.order_timeline), isExpanded = state.timelineExpanded, showBadge = (timelineCount > 0) && !state.timelineExpanded, badgeText = timelineCount.toString())
                             if (state.timelineExpanded) OrderTimelineSection(timeline = selected.timeline)

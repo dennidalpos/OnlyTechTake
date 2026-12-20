@@ -174,6 +174,19 @@ abstract class BaseAssetRobot(
         pauseForDemo()
     }
 
+    /** Takes a photo in the intake wizard and waits until the camera dialog closes by itself. */
+    fun takeIntakePhoto() {
+        clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
+        val shutter = RepairAppTestTags.IntakeMediaCapturePhotoButton
+        waitForTag(shutter, scroll = true)
+        // The first camera start on a cold emulator can take longer than the wait in clickTag.
+        composeRule.waitUntil(timeoutMillis = WAIT_TIMEOUT_MILLIS) {
+            runCatching { composeRule.onNodeWithTag(shutter).assertIsEnabled() }.isSuccess
+        }
+        clickTag(shutter, scroll = true)
+        waitForTagGone(shutter)
+    }
+
     fun clickText(
         text: String,
         scroll: Boolean = false,

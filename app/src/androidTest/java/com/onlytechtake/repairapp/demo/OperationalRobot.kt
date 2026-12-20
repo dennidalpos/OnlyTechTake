@@ -99,10 +99,7 @@ class OperationalRobot(
 
         // 7. Media
         waitForText(R.string.intake_step_media)
-        clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
-        waitForTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-        clickTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-        waitForText("PHOTO", scroll = true)
+        takeIntakePhoto()
         nextCapture("intake-media")
         narrativePause(2)
         clickTag(RepairAppTestTags.NewOrderStep4NextButton, scroll = true)

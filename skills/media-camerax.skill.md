@@ -11,7 +11,7 @@ Camera functionality is implemented using the Jetpack CameraX library.
 1. **Preview**: Use `PreviewView` for real-time camera feed.
 2. **Image Capture**: Use `ImageCapture` for photos. Handle orientation and rotation correctly.
 3. **Video Capture**: Use `VideoCapture` (Recorder API) for video recording.
-4. **Lifecycle**: CameraX is lifecycle-aware. Bind use cases to `ProcessCameraProvider`.
+4. **Lifecycle**: CameraX is lifecycle-aware. Bind use cases to `ProcessCameraProvider`. Keep the photo shutter disabled until binding completes: a capture requested earlier fails and the photo is lost.
 
 ## Best Practices
 - **Permissions**: Check for `CAMERA` and `RECORD_AUDIO` permissions before binding.

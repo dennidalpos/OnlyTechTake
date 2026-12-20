@@ -288,10 +288,7 @@ class WorkflowOperationalTest {
             robot.clickTag(RepairAppTestTags.NewOrderStep3NextButton, scroll = true)
 
             robot.waitForText(R.string.intake_step_media)
-            robot.clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
-            robot.waitForTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.clickTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.waitForText("PHOTO", scroll = true)
+            robot.takeIntakePhoto()
             robot.clickTag(RepairAppTestTags.NewOrderStep4NextButton, scroll = true)
 
             robot.waitForText(R.string.intake_step_privacy)
@@ -401,10 +398,7 @@ class WorkflowOperationalTest {
 
             robot.clickTag(RepairAppTestTags.NewOrderStep3NextButton, scroll = true)
             robot.waitForText(R.string.intake_step_media)
-            robot.clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
-            robot.waitForTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.clickTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.waitForText("PHOTO", scroll = true)
+            robot.takeIntakePhoto()
             robot.capture(outputDir, "03b-step3-media.png")
 
             robot.clickTag(RepairAppTestTags.NewOrderStep4NextButton, scroll = true)
@@ -513,10 +507,7 @@ class WorkflowOperationalTest {
 
             robot.clickTag(RepairAppTestTags.NewOrderStep3NextButton, scroll = true)
             robot.waitForText(R.string.intake_step_media)
-            robot.clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
-            robot.waitForTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.clickTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.waitForText("PHOTO", scroll = true)
+            robot.takeIntakePhoto()
             robot.capture(outputDir, "06-media-acquisition.png")
 
             robot.clickTag(RepairAppTestTags.NewOrderStep4NextButton, scroll = true)
@@ -616,10 +607,7 @@ class WorkflowOperationalTest {
             robot.clickTag(RepairAppTestTags.NewOrderStep3NextButton, scroll = true)
 
             robot.waitForText(R.string.intake_step_media)
-            robot.clickTag(RepairAppTestTags.IntakeMediaTakePhotoButton, scroll = true)
-            robot.waitForTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.clickTag(RepairAppTestTags.IntakeMediaCapturePhotoButton, scroll = true)
-            robot.waitForText("PHOTO", scroll = true)
+            robot.takeIntakePhoto()
             robot.clickTag(RepairAppTestTags.NewOrderStep4NextButton, scroll = true)
 
             robot.waitForText(R.string.intake_step_privacy)
