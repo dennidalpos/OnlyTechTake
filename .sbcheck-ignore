@@ -11,3 +11,5 @@ dff441a65c17380e Demo flavor seed password, documented for demo builds
 e3c66841c12e5c49 SharedPreferences key name, not a value
 8cde70ce0913ec68 Function parameter declaration, no value
 cbe071b96f37205e Showcase flavor seed password, documented for showcase builds
+# Reviewed false positives of sb check (owner review 2026-12-20)
+24e808bb1e0d11b4 Generic advice in the README
